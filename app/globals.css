@@ -1,0 +1,18 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{@apply bg-base font-body text-white antialiased}
+h1,h2,h3{@apply font-display}
+:focus-visible{outline:2px solid #00D9FF;outline-offset:3px}
+@layer components{
+ .wrap{@apply mx-auto max-w-6xl px-5}
+ .section{@apply py-20 md:py-28}
+ .h2{@apply text-3xl font-semibold tracking-tight md:text-5xl}
+ .glass{@apply rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md}
+ .btn{@apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold transition hover:shadow-[0_0_28px_rgba(0,230,118,.45)]}
+ .primary{@apply btn bg-green text-base}
+ .ghost{@apply btn border border-cyan/50 hover:border-cyan}
+ .field{@apply w-full rounded-xl border border-white/15 bg-base px-4 py-3}
+}
+.flow{stroke-dasharray:6 10;animation:flow 2.5s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-32}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flow{animation:none}}

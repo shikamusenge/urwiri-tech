@@ -4,7 +4,7 @@ Copy `.env.example` to `.env` and fill in the contact details and form endpoint.
 
     docker compose up -d --build
 
-Caddy serves `urwiri.site` and `www.urwiri.site` over HTTPS and proxies requests to the Next.js app. Point both DNS records to this server and allow inbound ports 80 and 443. Caddy obtains and renews TLS certificates automatically. App build values from `.env` are baked in, so rebuild after changing them.
+The app listens on host port 3000 so it can run behind the server's existing Caddy reverse proxy. Add the contents of `Caddyfile` to that Caddy instance's configuration. Point `urwiri.site` and `www.urwiri.site` DNS records to the server and allow inbound ports 80 and 443. The existing Caddy instance handles HTTPS certificates. App build values from `.env` are baked in, so rebuild after changing them.
 
 For local development, run `npm run dev` and open http://localhost:3000.
 

@@ -1,8 +1,12 @@
 # Urwiri Technologies website
 ## Run with Docker
-    cp .env.example .env    # fill in contacts and form endpoint
+Copy `.env.example` to `.env` and fill in the contact details and form endpoint. Then start the services:
+
     docker compose up -d --build
-Open http://localhost:3000. Rebuild after changing .env (values are baked in at build time).
+
+Caddy serves `urwiri.site` and `www.urwiri.site` over HTTPS and proxies requests to the Next.js app. Point both DNS records to this server and allow inbound ports 80 and 443. Caddy obtains and renews TLS certificates automatically. App build values from `.env` are baked in, so rebuild after changing them.
+
+For local development, run `npm run dev` and open http://localhost:3000.
 
 ## Run without Docker (Node.js 20+)
     cp .env.example .env.local

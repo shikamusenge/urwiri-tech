@@ -1,0 +1,3 @@
+urwiri.site, www.urwiri.site {
+	reverse_proxy web:3000
+}
